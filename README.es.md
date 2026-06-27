@@ -1,4 +1,4 @@
-# Hola Mundo con Typescript
+# Cinema Seat Manager
 
 <!-- hide -->
 > Por [@ehiber](https://github.com/ehiber) y contribuidores de [4Geeks Academy](https://4geeksacademy.com/)
@@ -9,7 +9,12 @@
 *These instructions are available in [english](./README.md).*
 <!-- endhide -->
 
-Empieza a programar un sitio con TypeScript/HTML/CSS en 30 segundos abriendo esta plantilla con [One-Click Coding](https://s.4geeks.com/start?repo=https://github.com/4GeeksAcademy/typescript-hello) de 4Geeks o en tu computadora local.
+Prototipo de gestion de asientos para una sala de cine de 8 filas por 10 columnas.
+
+El proyecto incluye dos entregables sobre la misma logica basada en una matriz bidimensional:
+
+- una demo de consola en TypeScript que imprime la sala, reserva asientos, cuenta disponibilidad y busca el primer par contiguo libre;
+- una interfaz web con Vite y Tailwind CSS para reservar con clics y resaltar el primer par contiguo disponible.
 
 ## Antes de empezar
 
@@ -19,7 +24,7 @@ Instala los paquetes escribiendo:
 npm install
 ```
 
-## Como ejecuto mi sitio para ver cambios en vivo?
+## Como ejecuto la interfaz web?
 
 Escribe en la linea de comandos:
 
@@ -47,9 +52,9 @@ Usa este comando para validar solo TypeScript sin iniciar Vite:
 npm run typecheck
 ```
 
-## Como ejecuto `main.ts` desde la terminal?
+## Como ejecuto la demo de consola?
 
-Si quieres ejecutar `./src/main.ts` directamente y ver la salida de `console.log` en la terminal, usa:
+Si quieres ejecutar `./src/main.ts` directamente y ver los cuatro escenarios automáticos del reto en la terminal, usa:
 
 ```bash
 npm run console
@@ -57,17 +62,31 @@ npm run console
 
 Este comando ya viene conectado por defecto a `./src/main.ts`.
 
-## Donde escribo mi codigo?
+La demo de consola cubre estos escenarios:
+
+- sala completamente vacia;
+- sala parcialmente ocupada;
+- sala casi llena con asientos sueltos;
+- sala completamente llena.
+
+## Funcionalidades implementadas
+
+- inicializacion de una matriz de 8x10 con `0` para asientos libres y `1` para ocupados;
+- visualizacion por consola con indices de filas y columnas;
+- reserva con validacion de posicion y deteccion de asiento ya ocupado;
+- conteo total de asientos ocupados y disponibles;
+- busqueda del primer par horizontal de asientos contiguos libres;
+- interfaz web interactiva para reservar y resaltar asientos contiguos.
+
+## Donde esta el codigo?
 
 Depende del lenguaje:
 
-- `./src/main.ts` para la logica en TypeScript.
-- `./src/style.css` para estilos (Tailwind CSS v4 ya viene importado).
-- `./index.html` para el HTML base.
+- `./src/main.ts` contiene la logica del reto, la demo de consola y el render de la interfaz web.
+- `./src/style.css` importa Tailwind CSS v4.
+- `./index.html` carga la aplicacion web.
 
-Puedes agregar mas archivos cuando quieras, solo asegúrate de importarlos desde `main.ts`.
-
-Nota: si puedes ver la tarjeta de "Hello Rigo" y el mensaje "If you can see this, Tailwind is working.", entonces Tailwind esta configurado correctamente.
+Puedes separar la logica en mas archivos si quieres ampliar el proyecto, siempre que los importes desde `main.ts`.
 
 ## Solucion de problemas
 
@@ -80,29 +99,19 @@ Si aun no ves cambios, recarga limpiando cache:
 - Mac: `Cmd + Shift + R`
 - Windows/Linux: `Ctrl + Shift + R`
 
-## Como incluyo mas imagenes en mi proyecto?
+## Como valido el proyecto?
 
-Agregalas dentro de `./public` y referencialas en HTML con `/nombre-imagen.ext`.
+Usa este comando para validar TypeScript:
 
-Ejemplo:
-
-```html
-<img src="/rigo-baby.jpg" alt="Rigo" />
+```bash
+npm run typecheck
 ```
 
-## Como incluyo mas archivos TypeScript?
+Usa este comando para generar el build de produccion:
 
-Agrega archivos en `./src` e importalos desde `main.ts`.
-
-Ejemplo:
-
-```ts
-import { myVar } from "./file2";
+```bash
+npm run build
 ```
-
-## Como publico el sitio?
-
-Este boilerplate es compatible con Vercel en un solo paso.
 
 ## Contribuidores
 

@@ -1,4 +1,4 @@
-# Hello World with Typescript
+# Cinema Seat Manager
 
 <!-- hide -->
 > By [@ehiber](https://github.com/ehiber) and contributors at [4Geeks Academy](https://4geeksacademy.com/)
@@ -8,7 +8,12 @@
 
 *Estas instrucciones estan disponibles en [espanol](./README.es.md).*
 <!-- endhide -->
-Start coding a TypeScript/HTML/CSS website in 30 seconds by opening this template using 4Geeks' [One-Click Coding](https://s.4geeks.com/start?repo=https://github.com/4GeeksAcademy/typescript-hello) or locally on your computer.
+Seat reservation prototype for a small cinema room with 8 rows and 10 seats per row.
+
+The project ships the same matrix-based business logic in two forms:
+
+- a TypeScript console demo that prints the room, reserves seats, counts availability, and finds the first contiguous pair of free seats;
+- a Vite + Tailwind web interface that lets staff reserve seats by clicking and highlight the first contiguous pair available.
 
 ## Before you begin
 
@@ -18,7 +23,7 @@ Install the packages by typing:
 npm install
 ```
 
-## How do I run my website to see live changes?
+## How do I run the web interface?
 
 Type on the command line:
 
@@ -46,9 +51,9 @@ Use this command to validate only TypeScript without starting Vite:
 npm run typecheck
 ```
 
-## How do I run `main.ts` from the terminal?
+## How do I run the console demo?
 
-If you want to execute `./src/main.ts` directly and see `console.log` output in the terminal, run:
+If you want to execute `./src/main.ts` directly and see the four required challenge scenarios in the terminal, run:
 
 ```bash
 npm run console
@@ -56,17 +61,31 @@ npm run console
 
 This command is already wired to `./src/main.ts`.
 
-## Where do I write my code?
+The console flow demonstrates:
+
+- a completely empty room;
+- a partially occupied room;
+- an almost full room with only isolated seats left;
+- a completely full room.
+
+## Implemented features
+
+- 8x10 room initialization with `0` for free seats and `1` for occupied seats;
+- console rendering with row and column indexes;
+- seat reservation with bounds validation and occupied-seat checks;
+- occupied and available seat counting;
+- first horizontal contiguous free-pair search;
+- interactive web UI for reservations and contiguous-seat highlighting.
+
+## Where is the code?
 
 It depends on the language:
 
-- `./src/main.ts` for TypeScript logic.
-- `./src/style.css` for styles (Tailwind CSS v4 is already imported).
-- `./index.html` for the HTML shell.
+- `./src/main.ts` contains the challenge logic, console demo, and web rendering.
+- `./src/style.css` imports Tailwind CSS v4.
+- `./index.html` loads the web application.
 
-You can add more files as needed, just make sure to import them from `main.ts`.
-
-Note: if you can see the "Hello Rigo" card and the message "If you can see this, Tailwind is working.", Tailwind is configured correctly.
+You can split the logic into more files later as long as you import them from `main.ts`.
 
 ## Troubleshooting
 
@@ -79,29 +98,19 @@ If changes still don't appear, refresh clearing cache:
 - Mac: `Cmd + Shift + R`
 - Windows/Linux: `Ctrl + Shift + R`
 
-## How do I include more images in my project?
+## How do I validate the project?
 
-Add them inside `./public` and reference them in HTML using `/your-image-name.ext`.
+Run this command for the TypeScript check:
 
-Example:
-
-```html
-<img src="/rigo-baby.jpg" alt="Rigo" />
+```bash
+npm run typecheck
 ```
 
-## How do I include more TypeScript files?
+Run this command for a production build:
 
-Add files into `./src` and import them from `main.ts`.
-
-Example:
-
-```ts
-import { myVar } from "./file2";
+```bash
+npm run build
 ```
-
-## How do I publish the website?
-
-This boilerplate is compatible with Vercel in one step.
 
 <!-- hide -->
 ## Contributors
